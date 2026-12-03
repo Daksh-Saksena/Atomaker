@@ -1,16 +1,18 @@
 const fs = require('fs');
 const path = require('path');
 
+const projectRoot = path.resolve(__dirname, '..');
+
 // Read the elements data
-const elementsData = JSON.parse(fs.readFileSync('elements_data.json', 'utf8'));
-const elementCrystalModels = JSON.parse(fs.readFileSync('element_crystal_models.json', 'utf8'));
+const elementsData = JSON.parse(fs.readFileSync(path.join(projectRoot, 'elements_data.json'), 'utf8'));
+const elementCrystalModels = JSON.parse(fs.readFileSync(path.join(projectRoot, 'element_crystal_models.json'), 'utf8'));
 const requestedElement = process.argv[2];
 if (requestedElement && !Object.hasOwn(elementsData, requestedElement)) {
   throw new Error(`Unknown element atomic number: ${requestedElement}`);
 }
 
 // Read the template
-const template = fs.readFileSync('pages/element_template.html', 'utf8');
+const template = fs.readFileSync(path.join(projectRoot, 'pages', 'element_template.html'), 'utf8');
 
 // Molecule structures for common compounds with proper bond configurations
 const moleculeStructures = {
@@ -640,7 +642,7 @@ Object.keys(elementsData)
   }
   
   // Write the file
-  const filename = `pages/element_${atomicNumber}.html`;
+  const filename = path.join(projectRoot, 'pages', `element_${atomicNumber}.html`);
   fs.writeFileSync(filename, pageContent);
   console.log(`Generated ${filename}`);
   });

@@ -79,7 +79,6 @@ const publicExtensions = new Set([
     '.otf', '.png', '.svg', '.ttf', '.wasm', '.webp', '.woff', '.woff2'
 ]);
 const excludedRootFiles = new Set([
-    'generate_element_pages.js',
     'index.html',
     'package-lock.json',
     'package.json',

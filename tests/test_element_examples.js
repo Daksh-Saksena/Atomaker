@@ -13,7 +13,7 @@ const elementCrystalModels = JSON.parse(
     readFileSync(path.join(root, "element_crystal_models.json"), "utf8")
 );
 const cobaltPage = readFileSync(path.join(root, "pages", "element_27.html"), "utf8");
-const generator = readFileSync(path.join(root, "generate_element_pages.js"), "utf8");
+const generator = readFileSync(path.join(root, "scripts", "generate_element_pages.js"), "utf8");
 const themeCss = readFileSync(path.join(root, "site", "theme.css"), "utf8");
 const buildScript = readFileSync(path.join(root, "scripts", "build-combined.cjs"), "utf8");
 const themeScript = readFileSync(path.join(root, "site", "theme.js"), "utf8");

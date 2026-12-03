@@ -12,7 +12,7 @@ if (fs.existsSync(outDir)) {
 fs.mkdirSync(outDir, { recursive: true });
 
 console.log('2. Copying Atomaker website files to root...');
-const websiteDir = path.join(__dirname, 'Atomaker-website-main');
+const websiteDir = path.join(__dirname, 'website');
 fs.cpSync(websiteDir, outDir, { recursive: true });
 
 // Ensure index.html in root is homepage.html
