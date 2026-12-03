@@ -8,6 +8,7 @@ const { Readable } = require('node:stream');
 const { pipeline } = require('node:stream/promises');
 
 const projectRoot = path.resolve(__dirname, '..');
+const atomviewDirectory = path.join(projectRoot, 'apps', 'atomview');
 const publicDirectory = path.join(projectRoot, 'public', 'atomview');
 const vendorDirectory = path.join(projectRoot, 'api', 'vendor');
 const opsinDirectory = path.join(vendorDirectory, 'opsin');
@@ -122,19 +123,19 @@ function prepareStaticOutput() {
     fs.rmSync(publicDirectory, { recursive: true, force: true });
     fs.mkdirSync(publicDirectory, { recursive: true });
 
-    for (const entry of fs.readdirSync(projectRoot, { withFileTypes: true })) {
+    for (const entry of fs.readdirSync(atomviewDirectory, { withFileTypes: true })) {
         if (entry.isFile() && !excludedRootFiles.has(entry.name)) {
             const extension = path.extname(entry.name).toLowerCase();
             if (publicExtensions.has(extension)) {
                 fs.copyFileSync(
-                    path.join(projectRoot, entry.name),
+                    path.join(atomviewDirectory, entry.name),
                     path.join(publicDirectory, entry.name)
                 );
             }
         } else if (entry.isDirectory() && ['assets', 'pages'].includes(entry.name)) {
             const destination = path.join(publicDirectory, entry.name);
             fs.mkdirSync(destination, { recursive: true });
-            copyPublicFiles(path.join(projectRoot, entry.name), destination);
+            copyPublicFiles(path.join(atomviewDirectory, entry.name), destination);
         }
     }
 

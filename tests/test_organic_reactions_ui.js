@@ -3,11 +3,11 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const page = fs.readFileSync(
-    path.join(__dirname, "..", "pages", "organic_reactions.html"),
+    path.join(__dirname, "..", "apps", "atomview", "pages", "organic_reactions.html"),
     "utf8"
 );
 const editor = fs.readFileSync(
-    path.join(__dirname, "..", "molecule_editor.html"),
+    path.join(__dirname, "..", "apps", "atomview", "molecule_editor.html"),
     "utf8"
 );
 

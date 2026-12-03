@@ -11,7 +11,7 @@ from api.geometry import handler as geometry_handler
 
 class LocalBrowserHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=str(ROOT), **kwargs)
+        super().__init__(*args, directory=str(ROOT / "apps" / "atomview"), **kwargs)
 
     def _is_reaction_planner_request(self):
         return self.path.startswith("/api/geometry?") and "service=reaction_planner" in self.path

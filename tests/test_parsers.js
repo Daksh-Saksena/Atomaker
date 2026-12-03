@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 
-const AromaticParser = require('../aromatic_parser');
-const StraightChainParser = require('../straight_chain_parser');
+const AromaticParser = require('../apps/atomview/aromatic_parser');
+const StraightChainParser = require('../apps/atomview/straight_chain_parser');
 
 const chainParser = new StraightChainParser();
 assert.deepEqual(chainParser.parse('ethanol'), [

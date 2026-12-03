@@ -3,16 +3,17 @@ const { readFileSync } = require("node:fs");
 const path = require("node:path");
 
 const root = path.join(__dirname, "..");
-const template = readFileSync(path.join(root, "pages", "element_template.html"), "utf8");
+const atomviewRoot = path.join(root, "apps", "atomview");
+const template = readFileSync(path.join(atomviewRoot, "pages", "element_template.html"), "utf8");
 const periodicTable = readFileSync(
-    path.join(root, "pages", "periodic_table.html"),
+    path.join(atomviewRoot, "pages", "periodic_table.html"),
     "utf8"
 );
-const elementData = JSON.parse(readFileSync(path.join(root, "elements_data.json"), "utf8"));
+const elementData = JSON.parse(readFileSync(path.join(atomviewRoot, "elements_data.json"), "utf8"));
 const elementCrystalModels = JSON.parse(
-    readFileSync(path.join(root, "element_crystal_models.json"), "utf8")
+    readFileSync(path.join(atomviewRoot, "element_crystal_models.json"), "utf8")
 );
-const cobaltPage = readFileSync(path.join(root, "pages", "element_27.html"), "utf8");
+const cobaltPage = readFileSync(path.join(atomviewRoot, "pages", "element_27.html"), "utf8");
 const generator = readFileSync(path.join(root, "scripts", "generate_element_pages.js"), "utf8");
 const themeCss = readFileSync(path.join(root, "site", "theme.css"), "utf8");
 const buildScript = readFileSync(path.join(root, "scripts", "build-combined.cjs"), "utf8");
@@ -58,7 +59,7 @@ const hasColorFallback =
     /new THREE\.Color\(\)\.setHSL\(hue, 0\.68, 0\.62\)/.test(template);
 assert.ok(hasColorFallback, "Unlisted elements should receive deterministic, distinct colors.");
 for (const atomicNumber of Object.keys(elementData)) {
-    const page = readFileSync(path.join(root, "pages", `element_${atomicNumber}.html`), "utf8");
+    const page = readFileSync(path.join(atomviewRoot, "pages", `element_${atomicNumber}.html`), "utf8");
     assert.match(page, sceneThemePattern, `Element ${atomicNumber} should use the selected scene theme.`);
     assert.match(page, /updateSceneTheme\(getInitialTheme\(\)\)/);
     assert.match(page, /href="\.\.\/site\/theme\.css"/);
@@ -88,7 +89,7 @@ for (const [atomicNumber, element] of crystalElements) {
         assert.ok(structure.cation && structure.anion && structure.cation !== structure.anion);
     }
     assert.ok(modelElements.every(symbol => atomColors.includes(`'${symbol}'`) || hasColorFallback));
-    const page = readFileSync(path.join(root, "pages", `element_${atomicNumber}.html`), "utf8");
+    const page = readFileSync(path.join(atomviewRoot, "pages", `element_${atomicNumber}.html`), "utf8");
     assert.ok(
         page.includes(`const crystalStructure = ${JSON.stringify(structure)}`),
         `${element.name}'s generated page should include its crystal data.`
@@ -109,7 +110,7 @@ for (const [atomicNumber, element] of Object.entries(elementData)) {
     );
     if (elementCrystalModels[atomicNumber]) {
         assert.equal(elementCrystalModels[atomicNumber].element, element.symbol);
-        const page = readFileSync(path.join(root, "pages", `element_${atomicNumber}.html`), "utf8");
+        const page = readFileSync(path.join(atomviewRoot, "pages", `element_${atomicNumber}.html`), "utf8");
         assert.ok(
             page.includes(`const elementalCrystalStructure = ${JSON.stringify(elementCrystalModels[atomicNumber])}`),
             `${element.name}'s generated page should include its elemental crystal model.`
@@ -120,7 +121,7 @@ for (const [atomicNumber, element] of Object.entries(elementData)) {
 
 for (const [atomicNumber, formula] of [[15, "H₃PO₄"], [16, "H₂SO₄"]]) {
     const page = readFileSync(
-        path.join(root, "pages", `element_${atomicNumber}.html`),
+        path.join(atomviewRoot, "pages", `element_${atomicNumber}.html`),
         "utf8"
     );
     assert.ok(

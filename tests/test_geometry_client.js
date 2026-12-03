@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 
 global.window = {};
-require("../geometry-client.js");
+require("../apps/atomview/geometry-client.js");
 
 function response(status, contentType, body) {
     return {

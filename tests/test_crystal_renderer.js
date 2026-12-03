@@ -1,10 +1,11 @@
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const path = require("node:path");
-const elementData = require(path.join(__dirname, "..", "elements_data.json"));
+const atomviewRoot = path.join(__dirname, "..", "apps", "atomview");
+const elementData = require(path.join(atomviewRoot, "elements_data.json"));
 
 global.window = {};
-require(path.join(__dirname, "..", "crystal-renderer.js"));
+require(path.join(atomviewRoot, "crystal-renderer.js"));
 
 class Vector3 {
     constructor(x, y, z) {
@@ -94,7 +95,7 @@ for (const model of expectedModels) {
     assert.ok(group.children.length > crystal.atoms.length);
 }
 
-const elementModels = require(path.join(__dirname, "..", "element_crystal_models.json"));
+const elementModels = require(path.join(atomviewRoot, "element_crystal_models.json"));
 const expectedBasisCounts = {
     fcc: 4,
     bcc: 2,
@@ -185,6 +186,6 @@ assert.throws(
     /valid cell/
 );
 
-const template = readFileSync(path.join(__dirname, "..", "pages", "element_template.html"), "utf8");
+const template = readFileSync(path.join(atomviewRoot, "pages", "element_template.html"), "utf8");
 assert.match(template, /<script src="\.\.\/crystal-renderer\.js"><\/script>/);
 console.log("Cubic crystal prototypes retain stoichiometry and nearest-neighbor geometry.");

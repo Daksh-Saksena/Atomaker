@@ -3,7 +3,7 @@ const { readFileSync } = require("node:fs");
 const path = require("node:path");
 
 const page = readFileSync(
-    path.join(__dirname, "..", "atomview_main.html"),
+    path.join(__dirname, "..", "apps", "atomview", "atomview_main.html"),
     "utf8"
 );
 
