@@ -18,7 +18,13 @@ This section takes you through the development of atomic theory, starting with D
 
 Each scientist has a dedicated page containing information about their work, their proposed atomic model and the scientific ideas behind it. The section is designed as an interactive timeline, making it easier to understand how each new discovery changed the way we thought about the atom.
 
-![History of Atomic Models](screenshots/history.png)
+<table>
+  <tr>
+    <td><img src="docs/images/History_1.png" alt="History of Atomic Models 1"></td>
+    <td><img src="docs/images/History_2.png" alt="History of Atomic Models 2"></td>
+    <td><img src="docs/images/History_3.png" alt="History of Atomic Models 3"></td>
+  </tr>
+</table>
 
 ### 2. Build Your Own Atom
 
@@ -30,7 +36,16 @@ We also included different atomic models, including the Bohr model and Schrödin
 
 The idea was to make atomic structure something you could actually experiment with instead of just memorising it from a textbook.
 
-![Build Your Own Atom](screenshots/atom-builder.png)
+<table>
+  <tr>
+    <td><img src="docs/images/Atom_1.png" alt="Build Your Own Atom 1"></td>
+    <td><img src="docs/images/Atom_2.png" alt="Build Your Own Atom 2"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/Atom_3.png" alt="Build Your Own Atom 3"></td>
+    <td><img src="docs/images/Atom_4.png" alt="Build Your Own Atom 4"></td>
+  </tr>
+</table>
 
 One of the features we added here was the integration with Atomview. You can use the **View this in a model** button to open your atom in their molecule renderer and explore it further.
 
@@ -44,7 +59,16 @@ It uses an interactive, zoomable scale where you can move between objects of vas
 
 It is quite interesting to see how something as small as an atom compares to the objects we see around us every day, and then to the much larger structures in the universe.
 
-![Scale of the Universe](screenshots/scale-of-the-universe.png)
+<table>
+  <tr>
+    <td><img src="docs/images/Scale_1.png" alt="Scale of the Universe 1"></td>
+    <td><img src="docs/images/Scale_2.png" alt="Scale of the Universe 2"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/Scale_3.png" alt="Scale of the Universe 3"></td>
+    <td><img src="docs/images/Scale_4.png" alt="Scale of the Universe 4"></td>
+  </tr>
+</table>
 
 ## Working With Atomview
 
@@ -55,8 +79,6 @@ They developed a molecule renderer, and we decided to combine our projects. Atom
 We integrated links between the two websites so users can move between the projects. From our atom builder, you can open your atom in their molecule renderer, and you can also visit Atomaker from their website.
 
 We had a lot of fun working with them, and combining the two projects made the overall experience much more complete.
-
-![Atomview Molecule Renderer](screenshots/atomview.png)
 
 ## How We Built It
 
